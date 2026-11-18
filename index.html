@@ -364,7 +364,7 @@
       <p class="label" data-i18n="contact_label">Contact</p>
       <div>
         <h2 data-i18n="contact_h">Start with one invoice.</h2>
-        <p class="lead" data-i18n="contact_p">Tell me one thing your company buys regularly and roughly what you pay for it. I will tell you honestly whether I think I can get you a better deal.</p>
+        <p class="lead" data-i18n="contact_p">Call me or send me a message, and tell me one thing your company buys regularly and roughly what you pay for it. I will tell you honestly whether I think I can get you a better deal.</p>
         <dl>
           <dt data-i18n="l_phone_no">Phone (Norway)</dt><dd><a href="tel:+4745894807">+47 458 94 807</a></dd>
           <dt data-i18n="l_phone_rs">Phone (Serbia)</dt><dd><a href="tel:+381652448410">+381 65 244 8410</a></dd>
@@ -375,6 +375,7 @@
         <div class="ctas">
           <a class="btn" href="tel:+4745894807" data-i18n="cta_call">Call +47 458 94 807</a>
           <a class="more" data-email-cta data-i18n="cta_email" href="#" hidden>Send an email</a>
+          <a class="more" data-linkedin-cta data-i18n="cta_linkedin" href="#" rel="noopener" hidden>Write to me on LinkedIn</a>
         </div>
       </div>
     </div>
@@ -386,7 +387,7 @@
 
 <script>
 /* ---- Fill these in when Ognjen has them. Empty = not shown on the page. ---- */
-const EMAIL = "";      // e.g. "name@example.com"
+const EMAIL = "";      // Ognjen does not want an email on the page for now. e.g. "name@example.com"
 const LINKEDIN = "https://www.linkedin.com/in/ognjen-radakovic-53067319b/";
 
 const T = {
@@ -439,9 +440,9 @@ const T = {
     sk4:"Rekruttering av folk og partnere", sk5:"Kundeservice", sk6:"Forhandling",
     sales_cta:"Ta kontakt",
     contact_label:"Kontakt", contact_h:"Start med én faktura.",
-    contact_p:"Fortell meg om én ting bedriften kjøper jevnlig, og omtrent hva dere betaler for den. Jeg sier ærlig ifra om jeg tror jeg kan skaffe dere en bedre avtale.",
+    contact_p:"Ring meg eller send en melding, og fortell om én ting bedriften kjøper jevnlig, og omtrent hva dere betaler for den. Jeg sier ærlig ifra om jeg tror jeg kan skaffe dere en bedre avtale.",
     l_phone_no:"Telefon (Norge)", l_phone_rs:"Telefon (Serbia)", l_email:"E-post", l_lang:"Språk", langs:"Norsk, engelsk, serbisk",
-    cta_call:"Ring +47 458 94 807", cta_email:"Send en e-post"
+    cta_call:"Ring +47 458 94 807", cta_email:"Send en e-post", cta_linkedin:"Skriv til meg på LinkedIn"
   },
   sr: {
     title:"Ognjen Radaković · Plaćajte manje za ono što firma već kupuje",
@@ -492,9 +493,9 @@ const T = {
     sk4:"Regrutacija ljudi i partnera", sk5:"Korisnička podrška", sk6:"Pregovaranje",
     sales_cta:"Javite se",
     contact_label:"Kontakt", contact_h:"Počnite od jedne fakture.",
-    contact_p:"Recite mi jednu stvar koju vaša firma redovno kupuje i otprilike koliko je plaćate. Iskreno ću vam reći da li mislim da mogu da vam nađem bolji dogovor.",
+    contact_p:"Pozovite me ili mi pošaljite poruku i recite mi jednu stvar koju vaša firma redovno kupuje i otprilike koliko je plaćate. Iskreno ću vam reći da li mislim da mogu da vam nađem bolji dogovor.",
     l_phone_no:"Telefon (Norveška)", l_phone_rs:"Telefon (Srbija)", l_email:"Imejl", l_lang:"Jezici", langs:"Norveški, engleski, srpski",
-    cta_call:"Pozovite +47 458 94 807", cta_email:"Pošaljite mejl"
+    cta_call:"Pozovite +47 458 94 807", cta_email:"Pošaljite mejl", cta_linkedin:"Pišite mi na LinkedInu"
   }
 };
 
@@ -538,8 +539,8 @@ if (EMAIL) {
   document.querySelector('[data-email-cta]').href = 'mailto:' + EMAIL;
 }
 if (LINKEDIN) {
-  document.querySelectorAll('[data-linkedin-row]').forEach(el => { el.hidden = false; });
-  document.querySelector('[data-linkedin-link]').href = LINKEDIN;
+  document.querySelectorAll('[data-linkedin-row],[data-linkedin-cta]').forEach(el => { el.hidden = false; });
+  document.querySelectorAll('[data-linkedin-link],[data-linkedin-cta]').forEach(el => { el.href = LINKEDIN; });
 }
 
 /* If the photo file is missing, the page closes the gap instead of showing a broken image. */
