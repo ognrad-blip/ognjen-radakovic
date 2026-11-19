@@ -1,0 +1,6 @@
+# Files that are for you, not for visitors. Vercel leaves them out of the published site.
+README.md
+HANDOFF.md
+check.py
+.env.example
+.nojekyll

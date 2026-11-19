@@ -1,0 +1,15 @@
+# Secrets and local settings: never commit these
+.env
+.env.local
+.env.*.local
+
+# Dependencies and build output (not used today; listed in case a framework is added later)
+node_modules/
+dist/
+build/
+out/
+.next/
+.vercel/
+
+# Mac
+.DS_Store
