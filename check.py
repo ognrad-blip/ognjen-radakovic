@@ -1,7 +1,6 @@
 """Checks index.html before it is shown or published. Run: python3 check.py
 
-It fails when a translation is missing, when the example sum is wrong,
-when a placeholder was left in, or when the page contains something from
+It fails when a translation is missing, when a placeholder was left in, or when the page contains something from
 your private list (see check-private.txt below).
 """
 import re
@@ -33,21 +32,7 @@ for lang in ("no", "sr"):
     if "title" not in keys:
         problems.append(f"{lang}: no page title")
 
-# 2. The example in the price comparison adds up, in the cells where it is shown.
-pairs, today, new = 6000, 38.00, 31.50
-kr = lambda n: f"{int(n):,} kr".replace(",", " ")
-sheet = html[html.index('<aside class="sheet"'):html.index("</aside>")]
-cells = re.findall(r"<td[^>]*>([^<]*kr)</td>", sheet)
-want = ["38,00 kr", "31,50 kr", kr(pairs * today), kr(pairs * new)]
-if cells != want:
-    problems.append(f"example sheet: cells are {cells}, expected {want}")
-if f"<b>{kr(pairs * (today - new))}</b>" not in sheet:
-    problems.append(f"example sheet: the saving should be {kr(pairs * (today - new))}")
-for lang, found in texts.items():
-    if "6 000" not in found.get("sheet_item", ""):
-        problems.append(f"{lang}: the example line should say 6 000 pairs")
-
-# 3. Things that must not be on the page.
+# 2. Things that must not be on the page.
 banned = {
     r"your@email\.com": "placeholder email",
     r"lorem": "filler text",
@@ -71,7 +56,7 @@ for pattern, why in banned.items():
     if hit:
         problems.append(f"found '{hit.group(0)}' ({why})")
 
-# 4. Links inside the page point at sections that exist.
+# 3. Links inside the page point at sections that exist.
 ids = set(re.findall(r'id="([^"]+)"', html))
 for target in re.findall(r'href="#([^"]+)"', html):
     if target not in ids:
@@ -82,4 +67,4 @@ if problems:
     for p in problems:
         print(" -", p)
     sys.exit(1)
-print(f"OK: {len(page_keys)} texts in 3 languages, example adds up, nothing banned, links resolve")
+print(f"OK: {len(page_keys)} texts in 3 languages, nothing banned, links resolve")

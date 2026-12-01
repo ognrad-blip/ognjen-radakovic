@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ognjen Radaković · Pay less for what your company already buys</title>
-<meta name="description" content="Ognjen Radaković reviews what Norwegian companies pay for the things they buy regularly, finds a better deal and negotiates it. His fee is a share of the first year's savings. No savings, no fee.">
-<meta property="og:title" content="Ognjen Radaković · Pay less for what your company already buys">
-<meta property="og:description" content="Purchasing help for Norwegian companies. The fee is a share of the first year's savings. No savings, no fee.">
+<title>Ognjen Radaković</title>
+<meta name="description" content="Ognjen Radaković. Raised in Norway, based in Serbia. B2B sales to Norwegian companies, in Norwegian.">
+<meta property="og:title" content="Ognjen Radaković">
+<meta property="og:description" content="Raised in Norway, based in Serbia. B2B sales to Norwegian companies, in Norwegian.">
 <meta property="og:type" content="website">
 <!-- Preview only: keeps search engines away. Remove this line when the page becomes his real site. -->
 <meta name="robots" content="noindex">
@@ -14,9 +14,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
 <style>
+  /* Layout idea: one ledger-style page. Story on the left, a contact sheet pinned on the right, then the dated path, then contact. Single light theme, carried over from ognjen-radakovic.vercel.app. */
   :root{
+    color-scheme:light;
     --paper:#F4F0E6;
-    --paper-deep:#EAE4D5;
     --sheet:#FFFDF8;
     --ink:#16181B;
     --soft:#4D5259;
@@ -32,8 +33,6 @@
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
   body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.6}
   a{color:inherit}
-  img{max-width:100%;display:block}
-  [hidden]{display:none !important}
   :focus-visible{outline:3px solid var(--pen);outline-offset:3px}
   .wrap{max-width:1180px;margin:0 auto;padding:0 1.5rem}
   .label{font-family:var(--mono);font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}
@@ -53,137 +52,81 @@
   .lang button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
   @media (max-width:800px){.links{display:none}.lang{margin-left:auto}}
 
-  /* Hero */
-  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:4rem;align-items:center;padding-top:5.5rem;padding-bottom:6rem}
-  .hero h1{font-size:clamp(2.7rem,6.3vw,5.1rem);line-height:1;margin:1.1rem 0 1.6rem;text-wrap:balance}
-  .hero .lead{font-size:1.2rem;line-height:1.55;max-width:35em;color:#2A2D31}
-  .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-top:2.2rem}
-  .btn{display:inline-block;background:var(--ink);color:var(--paper);font-weight:500;text-decoration:none;padding:.95rem 1.5rem;border:1px solid var(--ink)}
-  .btn:hover{background:var(--pen);border-color:var(--pen)}
-  .more{font-weight:500;text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:1px}
-  .more:hover{color:var(--pen)}
-  .me{display:flex;align-items:center;gap:.9rem;margin-top:2.8rem;padding-top:1.4rem;border-top:1px solid var(--rule);max-width:31rem;font-size:.95rem;color:var(--soft)}
-  .me img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:50% 38%;flex:none}
-
-  /* The example sheet */
-  .sheet{background:var(--sheet);border:1px solid #D9D2C2;box-shadow:0 1px 0 #fff inset,0 24px 44px -28px rgba(22,24,27,.45);padding:1.7rem 1.6rem 1.5rem;transform:rotate(1.1deg);font-family:var(--mono);font-size:.9rem}
-  .sheet header{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:2px solid var(--ink);padding-bottom:.7rem}
-  .sheet .title{font-family:var(--sans);font-weight:600;font-size:1rem}
-  .sheet .tag{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);text-align:right}
-  .sheet .item{margin:.9rem 0 .5rem;color:var(--soft)}
-  .sheet table{width:100%;border-collapse:collapse}
-  .sheet th,.sheet td{padding:.6rem 0;border-bottom:1px solid var(--rule);text-align:right;font-weight:400;white-space:nowrap}
-  .sheet th:first-child,.sheet td:first-child{text-align:left;white-space:normal;padding-right:.5rem}
-  .sheet thead th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
-  .sheet .old{color:var(--soft)}
-  .sheet .saved{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1.1rem}
-  .sheet .saved b{font-size:1.75rem;font-weight:500;white-space:nowrap;background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 88%,transparent 88%);padding:0 .3rem;margin-right:-.3rem}
-  .sheet .notes{margin:1.2rem 0 0;padding:0;list-style:none;font-family:var(--serif);font-style:italic;font-size:1.08rem;line-height:1.4;color:var(--pen)}
-  .sheet .notes li + li{margin-top:.25rem}
-
-  .facts{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-  .facts ul{list-style:none;margin:0;padding:1.1rem 0;display:flex;flex-wrap:wrap;gap:.6rem 2.5rem;font-family:var(--mono);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
-  .facts li::before{content:"\2713\00a0\00a0";color:var(--pen)}
-
-  /* Sections */
-  .sec{padding:6rem 0}
-  .sec .wrap{display:grid;grid-template-columns:190px minmax(0,1fr);gap:2rem}
-  .sec .label{padding-top:.75rem}
-  .sec h2{font-size:clamp(2rem,3.9vw,3.1rem);line-height:1.08;max-width:19em;text-wrap:balance}
-  .sec + .sec{border-top:1px solid var(--rule)}
-
-  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:3.2rem;border-top:2px solid var(--ink)}
-  .trio > div{padding:1.5rem 1.75rem 0 0}
-  .trio > div + div{padding-left:1.75rem;border-left:1px solid var(--rule)}
-  .trio h3{font-size:1.5rem;margin-bottom:.5rem}
-  .trio p{color:var(--soft)}
-
-  .steps{list-style:none;margin:3rem 0 0;padding:0;border-top:2px solid var(--ink)}
-  .steps li{display:grid;grid-template-columns:4.5rem minmax(0,17rem) minmax(0,1fr);gap:1.5rem;align-items:baseline;padding:1.5rem 0;border-bottom:1px solid var(--rule)}
-  .steps .n{font-family:var(--mono);font-size:.95rem;color:var(--pen)}
-  .steps h3{font-size:1.5rem}
-  .steps p{color:var(--soft);max-width:36em}
-
-  .faq{margin-top:3rem;border-top:2px solid var(--ink);max-width:54rem}
-  .faq details{border-bottom:1px solid var(--rule)}
-  .faq summary{display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem;cursor:pointer;list-style:none;padding:1.25rem 0;font-family:var(--serif);font-size:1.4rem;line-height:1.25}
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"+";font-family:var(--mono);font-size:1.1rem;color:var(--pen);flex:none}
-  .faq details[open] summary::after{content:"\2212"}
-  .faq summary:hover{color:var(--pen)}
-  .faq details p{padding:0 3rem 1.5rem 0;color:var(--soft);max-width:40em}
-
   /* About */
-  .about-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:3.5rem;align-items:start;margin-top:3rem}
-  .about-grid.nophoto{grid-template-columns:1fr}
-  .portrait{margin:0}
-  .portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-  .portrait figcaption{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-top:.7rem}
+  .intro{padding:4.5rem 0 5rem}
+  .intro h1{font-size:clamp(2.4rem,5.4vw,4.4rem);line-height:1.02;margin:1rem 0 0;max-width:15em;text-wrap:balance}
+  .about-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:4rem;align-items:start;margin-top:3.2rem}
   .story p{font-size:1.14rem;line-height:1.6;max-width:36em}
   .story p + p{margin-top:1.1rem}
   .reasons{list-style:none;margin:2.4rem 0 0;padding:0;border-top:2px solid var(--ink)}
   .reasons li{padding:1.1rem 0;border-bottom:1px solid var(--rule)}
   .reasons h3{font-size:1.3rem;margin-bottom:.2rem}
   .reasons p{color:var(--soft);font-size:1rem}
-  .path{margin-top:4.5rem}
-  .path h3{font-family:var(--mono);font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);font-weight:400;margin-bottom:.9rem}
-  .path ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-  .path li{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1.5rem;padding:.7rem 0;border-bottom:1px solid var(--rule)}
-  .path .yr{font-family:var(--mono);font-size:.88rem;color:var(--soft);padding-top:.15rem}
 
-  /* Sales band */
-  .sec.dark{background:var(--ink);color:var(--paper);border-top:0}
-  .sec.dark .label{color:#A9A493}
-  .sec.dark .pitch{font-size:1.14rem;line-height:1.6;max-width:36em;margin-top:1.6rem;color:#DAD5C7}
-  .skills{list-style:none;margin:2.8rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3rem;border-top:1px solid rgba(244,240,230,.28)}
-  .skills li{padding:.85rem 0;border-bottom:1px solid rgba(244,240,230,.28)}
-  .sec.dark .more{display:inline-block;margin-top:2.4rem}
-  .sec.dark .more:hover{color:var(--mark)}
-  .sec.dark :focus-visible{outline-color:var(--mark)}
-  .sec.dark + .sec{border-top:0}
+  .side{position:sticky;top:86px}
+  .portrait{margin:0}
+  .portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+  .portrait figcaption{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-top:.7rem}
 
-  /* Contact */
+  /* Contact sheet */
+  .sheet{max-width:27rem;margin-top:3rem;background:var(--sheet);border:1px solid #D9D2C2;box-shadow:0 1px 0 #fff inset,0 24px 44px -28px rgba(22,24,27,.45);padding:1.6rem 1.6rem 1.5rem;transform:rotate(.7deg)}
+  .sheet header{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:2px solid var(--ink);padding-bottom:.7rem}
+  .sheet .title{font-weight:600;font-size:1rem}
+  .sheet .tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);text-align:right}
+  .sheet dl{margin:0}
+  .sheet dt{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);padding-top:.85rem}
+  .sheet dd{margin:0;padding:.1rem 0 .85rem;border-bottom:1px solid var(--rule);font-size:1.08rem;overflow-wrap:anywhere}
+  .sheet dd:last-child{border-bottom:0;padding-bottom:0}
+  .sheet dd a,.contact dd a{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+  .sheet dd a:hover,.contact dd a:hover{color:var(--pen)}
+  .mail{background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 88%,transparent 88%);padding:0 .2rem;margin-left:-.2rem}
+  .copy{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);background:none;color:var(--soft);padding:.2rem .5rem;margin-left:.6rem;cursor:pointer;vertical-align:middle}
+  .copy:hover{color:var(--ink);border-color:var(--ink)}
+
+  /* Sections */
+  .sec{padding:5rem 0;border-top:1px solid var(--rule)}
+  .sec .wrap{display:grid;grid-template-columns:190px minmax(0,1fr);gap:2rem}
+  .sec .label{padding-top:.75rem}
+  .sec h2{font-size:clamp(2rem,3.9vw,3.1rem);line-height:1.08;text-wrap:balance}
+
+  .path ol{list-style:none;margin:2.4rem 0 0;padding:0;border-top:2px solid var(--ink);max-width:54rem}
+  .path li{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1.5rem;padding:.8rem 0;border-bottom:1px solid var(--rule)}
+  .path .yr{font-family:var(--mono);font-size:.88rem;color:var(--pen);padding-top:.15rem;font-variant-numeric:tabular-nums}
+
   .contact h2{font-size:clamp(2.5rem,5.6vw,4.4rem);line-height:1}
   .contact .lead{font-size:1.2rem;max-width:33em;margin-top:1.5rem}
   .contact dl{margin:3rem 0 0;display:grid;grid-template-columns:11rem minmax(0,1fr);border-top:2px solid var(--ink);max-width:44rem}
   .contact dt,.contact dd{margin:0;padding:.9rem 0;border-bottom:1px solid var(--rule)}
   .contact dt{font-family:var(--mono);font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);padding-top:1.15rem}
-  .contact dd{font-size:1.2rem}
-  .contact dd a{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
-  .contact dd a:hover{color:var(--pen)}
-  .contact .ctas{margin-top:2.5rem}
+  .contact dd{font-size:1.2rem;overflow-wrap:anywhere}
+  .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-top:2.5rem}
+  .btn{display:inline-block;background:var(--ink);color:var(--paper);font-weight:500;text-decoration:none;padding:.95rem 1.5rem;border:1px solid var(--ink)}
+  .btn:hover{background:var(--pen);border-color:var(--pen)}
+  .more{font-weight:500;text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:1px}
+  .more:hover{color:var(--pen)}
 
   footer{border-top:1px solid var(--rule);padding:1.6rem 0 2.2rem;font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;color:var(--soft)}
 
   @media (max-width:960px){
-    .hero .wrap{grid-template-columns:1fr;gap:3.5rem;padding-top:3.5rem;padding-bottom:4.5rem}
-    .sheet{max-width:27rem;transform:rotate(.6deg)}
-    .sec{padding:4.2rem 0}
+    .intro{padding:3.2rem 0 4rem}
+    .about-grid{grid-template-columns:1fr;gap:2.6rem;margin-top:2.4rem}
+    .side{position:static;max-width:22rem;order:-1}
+    .sheet{transform:rotate(.4deg)}
+    .sec{padding:4rem 0}
     .sec .wrap{grid-template-columns:1fr;gap:.9rem}
     .sec .label{padding-top:0}
-    .trio{grid-template-columns:1fr;margin-top:2.4rem}
-    .trio > div,.trio > div + div{padding:1.3rem 0;border-left:0}
-    .trio > div + div{border-top:1px solid var(--rule)}
-    .steps li{grid-template-columns:2.6rem minmax(0,1fr);gap:.2rem 1rem}
-    .steps p{grid-column:2}
-    .about-grid{grid-template-columns:1fr;gap:2.2rem}
-    .portrait{max-width:22rem}
-    .skills{grid-template-columns:1fr}
   }
   @media (max-width:560px){
     body{font-size:1rem}
     .wrap{padding:0 1.15rem}
     .brand{font-size:1.08rem}
-    .hero .lead,.contact .lead{font-size:1.1rem}
-    .sheet{padding:1.3rem 1.1rem 1.2rem;font-size:.82rem}
-    .sheet .saved b{font-size:1.45rem}
-    .faq summary{font-size:1.22rem}
-    .faq details p{padding-right:0}
+    .story p{font-size:1.06rem}
+    .contact .lead{font-size:1.1rem}
+    .sheet{padding:1.3rem 1.1rem 1.2rem}
     .path li{grid-template-columns:1fr;gap:0}
     .contact dl{grid-template-columns:1fr}
     .contact dt{border-bottom:0;padding-bottom:0}
     .contact dd{padding-top:.15rem}
-    .facts ul{flex-direction:column}
   }
 </style>
 </head>
@@ -193,9 +136,8 @@
   <div class="wrap">
     <a class="brand" href="#top">Ognjen Radaković</a>
     <nav class="links" aria-label="Main">
-      <a href="#deal" data-i18n="nav_deal">The deal</a>
-      <a href="#how" data-i18n="nav_how">How it works</a>
       <a href="#about" data-i18n="nav_about">About me</a>
+      <a href="#path" data-i18n="path_title">My path</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
@@ -208,153 +150,63 @@
 
 <main id="top">
 
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <p class="label" data-i18n="eyebrow">Purchasing help for Norwegian companies</p>
-        <h1 data-i18n="h1">Pay less for what you already buy.</h1>
-        <p class="lead" data-i18n="lead">I look at what your company pays for the things it orders again and again, find a better deal and negotiate it for you. My fee is a share of what you save in the first year. If you save nothing, you pay nothing.</p>
-        <div class="ctas">
-          <a class="btn" href="#contact" data-i18n="cta1">Start with one invoice</a>
-          <a class="more" href="#how" data-i18n="cta2">How it works</a>
-        </div>
-        <div class="me">
-          <img src="ognjen.jpg" alt="" width="54" height="54" data-photo>
-          <span data-i18n="me_chip">You deal with me directly: Ognjen. Raised in Norway, based in Serbia.</span>
-        </div>
-      </div>
-
-      <aside class="sheet" aria-label="Example price comparison">
-        <header>
-          <span class="title" data-i18n="sheet_title">Price comparison</span>
-          <span class="tag" data-i18n="sheet_tag">Example · made-up figures</span>
-        </header>
-        <p class="item" data-i18n="sheet_item">Work gloves, 6 000 pairs a year</p>
-        <table>
-          <thead>
-            <tr><th></th><th data-i18n="col_today">Today</th><th data-i18n="col_new">New offer</th></tr>
-          </thead>
-          <tbody>
-            <tr><td data-i18n="row_unit">Price per pair</td><td class="old">38,00 kr</td><td>31,50 kr</td></tr>
-            <tr><td data-i18n="row_year">Cost per year</td><td class="old">228 000 kr</td><td>189 000 kr</td></tr>
-          </tbody>
-        </table>
-        <p class="saved"><span data-i18n="row_saved">You save per year</span><b>39 000 kr</b></p>
-        <ul class="notes">
-          <li data-i18n="note1">Year 1: my fee is an agreed share of this.</li>
-          <li data-i18n="note2">From year 2: all of it stays with you.</li>
-        </ul>
-      </aside>
-    </div>
-  </section>
-
-  <div class="facts">
-    <div class="wrap">
-      <ul>
-        <li data-i18n="f1">No upfront fee</li>
-        <li data-i18n="f2">No obligation</li>
-        <li data-i18n="f3">No savings, no fee</li>
-      </ul>
-    </div>
-  </div>
-
-  <section class="sec" id="deal">
-    <div class="wrap">
-      <p class="label" data-i18n="deal_label">The deal</p>
-      <div>
-        <h2 data-i18n="deal_h">You only pay if I actually save you money.</h2>
-        <div class="trio">
-          <div><h3 data-i18n="d1_t">Nothing up front</h3><p data-i18n="d1_p">The review is free. So is the offer I come back with.</p></div>
-          <div><h3 data-i18n="d2_t">You decide</h3><p data-i18n="d2_p">You see the new offer next to what you pay today. If you don't like it, we stop there.</p></div>
-          <div><h3 data-i18n="d3_t">Paid from the savings</h3><p data-i18n="d3_p">If you take the new deal, my fee is a share of what you save in the first year. After that, all the savings are yours.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="how">
-    <div class="wrap">
-      <p class="label" data-i18n="how_label">How it works</p>
-      <div>
-        <h2 data-i18n="how_h">From one invoice to a better deal.</h2>
-        <ol class="steps">
-          <li><span class="n">01</span><h3 data-i18n="st1_t">You send one invoice</h3><p data-i18n="st1_p">Pick one or two things you buy often, and show me what you pay today.</p></li>
-          <li><span class="n">02</span><h3 data-i18n="st2_t">I find better options</h3><p data-i18n="st2_p">I compare suppliers and negotiate price and terms. The best result can also be a better deal with the supplier you already have.</p></li>
-          <li><span class="n">03</span><h3 data-i18n="st3_t">You compare</h3><p data-i18n="st3_p">You get the new offer side by side with your current deal. No obligation.</p></li>
-          <li><span class="n">04</span><h3 data-i18n="st4_t">You pay from the savings</h3><p data-i18n="st4_p">Only if you take the new deal. No savings, no fee.</p></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="questions">
-    <div class="wrap">
-      <p class="label" data-i18n="faq_label">Questions</p>
-      <div>
-        <h2 data-i18n="faq_h">Fair questions.</h2>
-        <div class="faq">
-          <details><summary data-i18n="q1">What does it cost?</summary><p data-i18n="a1">Nothing up front. If you take a deal I found, my fee is a share of what you save in the first year. We agree on that share before I start.</p></details>
-          <details><summary data-i18n="q2">What if you don't find anything better?</summary><p data-i18n="a2">Then you pay nothing, and you have had your current deal checked for free.</p></details>
-          <details><summary data-i18n="q3">Do we have to change supplier?</summary><p data-i18n="a3">No. You decide once you have seen the comparison. And it may well be your current supplier who gives the better terms.</p></details>
-          <details><summary data-i18n="q4">What can you look at?</summary><p data-i18n="a4">Anything your company buys regularly. My own background is pallets and packaging, and the method is the same for other goods: compare, ask, negotiate.</p></details>
-          <details><summary data-i18n="q5">Are our prices kept confidential?</summary><p data-i18n="a5">Yes. I use what you send me only to get you a better offer.</p></details>
-          <details><summary data-i18n="q6">Why are you based in Serbia?</summary><p data-i18n="a6">I grew up in Norway and moved back to Serbia in 2021. I work in Norwegian, by phone, email and video, and Serbia is in the same time zone as Norway.</p></details>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="about">
+  <section class="intro" id="about">
     <div class="wrap">
       <p class="label" data-i18n="about_label">About me</p>
-      <div>
-        <h2 data-i18n="about_h">Raised in Norway. Selling to Norwegian companies every day.</h2>
-        <div class="about-grid">
-          <figure class="portrait" data-photo-wrap>
-            <img src="ognjen.jpg" alt="Ognjen Radaković" width="870" height="1087" data-photo>
-            <figcaption>Ognjen Radaković</figcaption>
-          </figure>
-          <div class="story">
-            <p data-i18n="about_p1">I moved from Serbia to Norway when I was ten, and grew up there. I trained as a chef, ran a bar in Skien, worked as a lettings agent in London, and went from customer support to running operations in an online business. More than once I was made manager within months of starting.</p>
-            <p data-i18n="about_p2">Since 2025 I have sold pallets and packaging to Norwegian companies, in Norwegian. I work on the supplier's side every day, so I know how prices are set and what a good deal looks like.</p>
-            <ul class="reasons">
-              <li><h3 data-i18n="r1_t">I know Norway from the inside</h3><p data-i18n="r1_p">Fluent Norwegian, Norwegian schooling and my first years of work in Norway.</p></li>
-              <li><h3 data-i18n="r2_t">I work in B2B sales to Norway</h3><p data-i18n="r2_p">Almost two years of selling to Norwegian companies, from the first call to repeat orders.</p></li>
-              <li><h3 data-i18n="r3_t">I only earn when you save</h3><p data-i18n="r3_p">No hourly rate and no fixed fee. If I don't save you money, I have worked for free.</p></li>
-            </ul>
-          </div>
+      <h1 data-i18n="about_h">Raised in Norway. Selling to Norwegian companies every day.</h1>
+
+      <div class="about-grid">
+        <div class="story">
+          <p data-i18n="about_p1">I moved from Serbia to Norway when I was ten, and grew up there. I trained as a chef, ran a bar in Skien, worked as a lettings agent in London, and went from customer support to running operations in an online business. More than once I was made manager within months of starting.</p>
+          <p data-i18n="about_p2">Since 2025 I have sold pallets and packaging to Norwegian companies, in Norwegian. I work on the supplier's side every day, so I know how prices are set and what a good deal looks like.</p>
+          <ul class="reasons">
+            <li><h3 data-i18n="r1_t">I know Norway from the inside</h3><p data-i18n="r1_p">Fluent Norwegian, Norwegian schooling and my first years of work in Norway.</p></li>
+            <li><h3 data-i18n="r2_t">I work in B2B sales to Norway</h3><p data-i18n="r2_p">Almost two years of selling to Norwegian companies, from the first call to repeat orders.</p></li>
+          </ul>
+        <aside class="sheet" aria-labelledby="sheet-title">
+          <header>
+            <span class="title" id="sheet-title" data-i18n="nav_contact">Contact</span>
+            <span class="tag" data-i18n="based">Based in Serbia</span>
+          </header>
+          <dl>
+            <dt data-i18n="l_email">Email</dt>
+            <dd><a class="mail" href="mailto:ognrad@gmail.com">ognrad@gmail.com</a><button type="button" class="copy" id="copy-email" data-i18n="copy">Copy</button></dd>
+            <dt>LinkedIn</dt>
+            <dd><a href="https://www.linkedin.com/in/ognjen-radakovic-53067319b/" target="_blank" rel="noopener">linkedin.com/in/ognjen-radakovic</a></dd>
+            <dt data-i18n="l_phone_no">Phone (Norway)</dt>
+            <dd><a href="tel:+4745894807">+47 458 94 807</a></dd>
+            <dt data-i18n="l_phone_rs">Phone (Serbia)</dt>
+            <dd><a href="tel:+381652448410">+381 65 244 8410</a></dd>
+            <dt data-i18n="l_lang">Languages</dt>
+            <dd data-i18n="langs">Norwegian, English, Serbian</dd>
+          </dl>
+        </aside>
         </div>
-        <div class="path">
-          <h3 data-i18n="path_title">My path</h3>
-          <ol>
-            <li><span class="yr">2004</span><span data-i18n="p1">Moved from Serbia to Norway at age ten.</span></li>
-            <li><span class="yr">2014–2017</span><span data-i18n="p2">Trained and worked as a chef in Norway.</span></li>
-            <li><span class="yr">2017</span><span data-i18n="p3">European Bartending School in Greece, managing a night club at the same time.</span></li>
-            <li><span class="yr">2017–2018</span><span data-i18n="p4">Bartender, then bar manager at Barkaden in Tønsberg and Skien.</span></li>
-            <li><span class="yr">2019–2021</span><span data-i18n="p5">Lettings agent in London, then from customer support to operations and management in an online business.</span></li>
-            <li><span class="yr">2021</span><span data-i18n="p6">Moved back to Serbia, working remotely.</span></li>
-            <li><span class="yr" data-i18n="p7_y">2025–now</span><span data-i18n="p7">B2B sales to Norwegian companies in pallets and packaging.</span></li>
-          </ol>
+
+        <div class="side">
+        <figure class="portrait" data-photo-wrap>
+          <img src="ognjen.jpg" alt="Ognjen Radaković" width="870" height="1087" data-photo>
+          <figcaption>Ognjen Radaković</figcaption>
+        </figure>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="sec dark" id="sales">
+  <section class="sec path" id="path">
     <div class="wrap">
-      <p class="label" data-i18n="sales_label">Sales in Norway</p>
+      <p class="label" data-i18n="path_title">My path</p>
       <div>
-        <h2 data-i18n="sales_h">Need someone who sells in Norwegian?</h2>
-        <p class="pitch" data-i18n="sales_p">If your company wants customers in Norway, I can be the one who calls them, in their own language. I build the relationship from the first call to repeat orders. I am open to contract work or a role in your team, remote or on site.</p>
-        <ul class="skills">
-          <li data-i18n="sk1">B2B sales and client relationships</li>
-          <li data-i18n="sk2">The Norwegian market and business culture</li>
-          <li data-i18n="sk3">Operations and team management</li>
-          <li data-i18n="sk4">Recruiting people and partners</li>
-          <li data-i18n="sk5">Customer service</li>
-          <li data-i18n="sk6">Negotiation</li>
-        </ul>
-        <a class="more" href="#contact" data-i18n="sales_cta">Get in touch</a>
+        <h2 data-i18n="path_h">From a kitchen in Norway to B2B sales.</h2>
+        <ol>
+          <li><span class="yr">2004</span><span data-i18n="p1">Moved from Serbia to Norway at age ten.</span></li>
+          <li><span class="yr">2014–2017</span><span data-i18n="p2">Trained and worked as a chef in Norway.</span></li>
+          <li><span class="yr">2017</span><span data-i18n="p3">European Bartending School in Greece, managing a night club at the same time.</span></li>
+          <li><span class="yr">2017–2018</span><span data-i18n="p4">Bartender, then bar manager at Barkaden in Tønsberg and Skien.</span></li>
+          <li><span class="yr">2019–2021</span><span data-i18n="p5">Lettings agent in London, then from customer support to operations and management in an online business.</span></li>
+          <li><span class="yr">2021</span><span data-i18n="p6">Moved back to Serbia, working remotely in B2B sales, as customer care lead and in day-to-day operations for an online business.</span></li>
+          <li><span class="yr" data-i18n="p7_y">2025–now</span><span data-i18n="p7">B2B sales to Norwegian companies in pallets and packaging.</span></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -363,19 +215,19 @@
     <div class="wrap">
       <p class="label" data-i18n="contact_label">Contact</p>
       <div>
-        <h2 data-i18n="contact_h">Start with one invoice.</h2>
-        <p class="lead" data-i18n="contact_p">Call me or send me a message, and tell me one thing your company buys regularly and roughly what you pay for it. I will tell you honestly whether I think I can get you a better deal.</p>
+        <h2 data-i18n="contact_h">Get in touch.</h2>
+        <p class="lead" data-i18n="contact_p">Send me an email, write to me on LinkedIn or call. I answer in Norwegian, English or Serbian.</p>
         <dl>
+          <dt data-i18n="l_email">Email</dt><dd><a href="mailto:ognrad@gmail.com">ognrad@gmail.com</a></dd>
+          <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ognjen-radakovic-53067319b/" target="_blank" rel="noopener">linkedin.com/in/ognjen-radakovic</a></dd>
           <dt data-i18n="l_phone_no">Phone (Norway)</dt><dd><a href="tel:+4745894807">+47 458 94 807</a></dd>
           <dt data-i18n="l_phone_rs">Phone (Serbia)</dt><dd><a href="tel:+381652448410">+381 65 244 8410</a></dd>
-          <dt data-i18n="l_email" data-email-row hidden>Email</dt><dd data-email-row hidden><a data-email-link href="#"></a></dd>
-          <dt data-linkedin-row hidden>LinkedIn</dt><dd data-linkedin-row hidden><a data-linkedin-link href="#" rel="noopener">LinkedIn</a></dd>
           <dt data-i18n="l_lang">Languages</dt><dd data-i18n="langs">Norwegian, English, Serbian</dd>
         </dl>
         <div class="ctas">
-          <a class="btn" href="tel:+4745894807" data-i18n="cta_call">Call +47 458 94 807</a>
-          <a class="more" data-email-cta data-i18n="cta_email" href="#" hidden>Send an email</a>
-          <a class="more" data-linkedin-cta data-i18n="cta_linkedin" href="#" rel="noopener" hidden>Write to me on LinkedIn</a>
+          <a class="btn" href="mailto:ognrad@gmail.com" data-i18n="cta_email">Send an email</a>
+          <a class="more" href="https://www.linkedin.com/in/ognjen-radakovic-53067319b/" target="_blank" rel="noopener" data-i18n="cta_linkedin">Write to me on LinkedIn</a>
+          <a class="more" href="tel:+4745894807" data-i18n="cta_call">Call +47 458 94 807</a>
         </div>
       </div>
     </div>
@@ -386,114 +238,48 @@
 <footer><div class="wrap">© 2026 Ognjen Radaković</div></footer>
 
 <script>
-/* ---- Fill these in when Ognjen has them. Empty = not shown on the page. ---- */
-const EMAIL = "";      // Ognjen does not want an email on the page for now. e.g. "name@example.com"
-const LINKEDIN = "https://www.linkedin.com/in/ognjen-radakovic-53067319b/";
+const EMAIL = "ognrad@gmail.com";
+
+const COPIED = { en:"Copied", no:"Kopiert", sr:"Kopirano" };
 
 const T = {
   no: {
-    title:"Ognjen Radaković · Betal mindre for det bedriften allerede kjøper",
-    nav_deal:"Avtalen", nav_how:"Slik fungerer det", nav_about:"Om meg", nav_contact:"Kontakt",
-    eyebrow:"Innkjøpshjelp for norske bedrifter",
-    h1:"Betal mindre for det dere allerede kjøper.",
-    lead:"Jeg ser på hva bedriften betaler for det dere bestiller igjen og igjen, finner en bedre avtale og forhandler den frem for dere. Honoraret mitt er en andel av det dere sparer det første året. Sparer dere ingenting, betaler dere ingenting.",
-    cta1:"Start med én faktura", cta2:"Slik fungerer det",
-    me_chip:"Dere snakker direkte med meg: Ognjen. Oppvokst i Norge, bosatt i Serbia.",
-    sheet_title:"Prissammenligning", sheet_tag:"Eksempel · fiktive tall",
-    sheet_item:"Arbeidshansker, 6 000 par i året",
-    col_today:"I dag", col_new:"Nytt tilbud",
-    row_unit:"Pris per par", row_year:"Kostnad per år", row_saved:"Dere sparer per år",
-    note1:"År 1: honoraret mitt er en avtalt andel av dette.",
-    note2:"Fra år 2: dere beholder alt.",
-    f1:"Ingen forskuddsbetaling", f2:"Ingen forpliktelser", f3:"Ingen besparelse, ingen regning",
-    deal_label:"Avtalen", deal_h:"Dere betaler bare hvis jeg faktisk sparer dere penger.",
-    d1_t:"Ingenting på forhånd", d1_p:"Gjennomgangen er gratis. Det samme gjelder tilbudet jeg kommer tilbake med.",
-    d2_t:"Dere bestemmer", d2_p:"Dere ser det nye tilbudet ved siden av det dere betaler i dag. Liker dere det ikke, stopper vi der.",
-    d3_t:"Betalt av besparelsen", d3_p:"Takker dere ja, er honoraret mitt en andel av det dere sparer det første året. Etter det er hele besparelsen deres.",
-    how_label:"Slik fungerer det", how_h:"Fra én faktura til en bedre avtale.",
-    st1_t:"Dere sender én faktura", st1_p:"Velg én eller to ting dere kjøper ofte, og vis meg hva dere betaler i dag.",
-    st2_t:"Jeg finner bedre alternativer", st2_p:"Jeg sammenligner leverandører og forhandler om pris og vilkår. Det beste resultatet kan også være en bedre avtale med leverandøren dere allerede har.",
-    st3_t:"Dere sammenligner", st3_p:"Dere får det nye tilbudet side om side med dagens avtale. Ingen forpliktelser.",
-    st4_t:"Dere betaler av besparelsen", st4_p:"Bare hvis dere takker ja til den nye avtalen. Ingen besparelse, ingen regning.",
-    faq_label:"Spørsmål", faq_h:"Gode spørsmål.",
-    q1:"Hva koster det?", a1:"Ingenting på forhånd. Takker dere ja til en avtale jeg har funnet, er honoraret mitt en andel av det dere sparer det første året. Andelen blir vi enige om før jeg begynner.",
-    q2:"Hva om du ikke finner noe bedre?", a2:"Da betaler dere ingenting, og dere har fått sjekket dagens avtale gratis.",
-    q3:"Må vi bytte leverandør?", a3:"Nei. Dere bestemmer når dere har sett sammenligningen. Og det kan godt være dagens leverandør som gir de beste vilkårene.",
-    q4:"Hva kan du se på?", a4:"Alt bedriften kjøper jevnlig. Selv har jeg bakgrunn fra paller og emballasje, men metoden er den samme for andre varer: sammenligne, spørre, forhandle.",
-    q5:"Blir prisene våre behandlet konfidensielt?", a5:"Ja. Det dere sender meg, bruker jeg bare til å skaffe dere et bedre tilbud.",
-    q6:"Hvorfor holder du til i Serbia?", a6:"Jeg vokste opp i Norge og flyttet tilbake til Serbia i 2021. Jeg jobber på norsk, på telefon, e-post og video, og Serbia ligger i samme tidssone som Norge.",
+    title:"Ognjen Radaković · Om meg",
+    nav_about:"Om meg", nav_contact:"Kontakt",
     about_label:"Om meg", about_h:"Oppvokst i Norge. Selger til norske bedrifter hver dag.",
     about_p1:"Jeg flyttet fra Serbia til Norge som tiåring og vokste opp der. Jeg er utdannet kokk, har vært barsjef i Skien, jobbet som utleiemegler i London og gått fra kundeservice til driftsansvar i en nettbasert virksomhet. Flere ganger har jeg blitt leder bare noen måneder etter at jeg begynte.",
     about_p2:"Siden 2025 har jeg solgt paller og emballasje til norske bedrifter, på norsk. Jeg sitter på leverandørsiden hver dag, så jeg vet hvordan priser settes, og hvordan en god avtale ser ut.",
     r1_t:"Jeg kjenner Norge fra innsiden", r1_p:"Flytende norsk, norsk skolegang og flere år i norsk arbeidsliv.",
     r2_t:"Jeg jobber med B2B-salg til Norge", r2_p:"Snart to år med salg til norske bedrifter, fra første samtale til gjenkjøp.",
-    r3_t:"Jeg tjener bare når dere sparer", r3_p:"Ingen timepris og ingen fastpris. Sparer jeg dere ikke penger, har jeg jobbet gratis.",
-    path_title:"Veien hit",
+    based:"Bosatt i Serbia", copy:"Kopier",
+    path_title:"Veien hit", path_h:"Fra et kjøkken i Norge til B2B-salg.",
     p1:"Flyttet fra Serbia til Norge som tiåring.", p2:"Utdannet meg og jobbet som kokk i Norge.",
     p3:"European Bartending School i Hellas, samtidig som jeg ledet en nattklubb.",
     p4:"Bartender og deretter barsjef på Barkaden i Tønsberg og Skien.",
     p5:"Utleiemegler i London, deretter fra kundeservice til drift og ledelse i en nettbasert virksomhet.",
-    p6:"Flyttet tilbake til Serbia og jobber på fjernarbeid.", p7_y:"2025–nå", p7:"B2B-salg til norske bedrifter innen paller og emballasje.",
-    sales_label:"Salg i Norge", sales_h:"Trenger dere noen som selger på norsk?",
-    sales_p:"Vil bedriften deres ha kunder i Norge, kan jeg være den som ringer dem, på norsk. Jeg bygger relasjonen fra første samtale til gjenkjøp. Jeg er åpen for oppdrag eller en stilling hos dere, fra Serbia eller på stedet.",
-    sk1:"B2B-salg og kunderelasjoner", sk2:"Det norske markedet og norsk forretningskultur", sk3:"Drift og personalledelse",
-    sk4:"Rekruttering av folk og partnere", sk5:"Kundeservice", sk6:"Forhandling",
-    sales_cta:"Ta kontakt",
-    contact_label:"Kontakt", contact_h:"Start med én faktura.",
-    contact_p:"Ring meg eller send en melding, og fortell om én ting bedriften kjøper jevnlig, og omtrent hva dere betaler for den. Jeg sier ærlig ifra om jeg tror jeg kan skaffe dere en bedre avtale.",
+    p6:"Flyttet tilbake til Serbia og jobber på fjernarbeid med B2B-salg, som leder for kundeservice og med daglig drift i en nettbasert virksomhet.", p7_y:"2025–nå", p7:"B2B-salg til norske bedrifter innen paller og emballasje.",
+    contact_label:"Kontakt", contact_h:"Ta kontakt.",
+    contact_p:"Send meg en e-post, skriv til meg på LinkedIn eller ring. Jeg svarer på norsk, engelsk eller serbisk.",
     l_phone_no:"Telefon (Norge)", l_phone_rs:"Telefon (Serbia)", l_email:"E-post", l_lang:"Språk", langs:"Norsk, engelsk, serbisk",
     cta_call:"Ring +47 458 94 807", cta_email:"Send en e-post", cta_linkedin:"Skriv til meg på LinkedIn"
   },
   sr: {
-    title:"Ognjen Radaković · Plaćajte manje za ono što firma već kupuje",
-    nav_deal:"Dogovor", nav_how:"Kako funkcioniše", nav_about:"O meni", nav_contact:"Kontakt",
-    eyebrow:"Pomoć u nabavci za norveške firme",
-    h1:"Plaćajte manje za ono što već kupujete.",
-    lead:"Pogledam koliko vaša firma plaća ono što stalno naručuje, nađem bolju ponudu i ispregovaram je za vas. Moj honorar je deo onoga što uštedite u prvoj godini. Ako ne uštedite ništa, ne plaćate ništa.",
-    cta1:"Počnite od jedne fakture", cta2:"Kako funkcioniše",
-    me_chip:"Razgovarate direktno sa mnom: Ognjen. Odrastao u Norveškoj, živim u Srbiji.",
-    sheet_title:"Poređenje cena", sheet_tag:"Primer · izmišljene cifre",
-    sheet_item:"Radne rukavice, 6 000 pari godišnje",
-    col_today:"Danas", col_new:"Nova ponuda",
-    row_unit:"Cena po paru", row_year:"Trošak godišnje", row_saved:"Godišnja ušteda",
-    note1:"1. godina: moj honorar je dogovoreni deo ovoga.",
-    note2:"Od 2. godine: sve ostaje vama.",
-    f1:"Bez plaćanja unapred", f2:"Bez obaveza", f3:"Nema uštede, nema naknade",
-    deal_label:"Dogovor", deal_h:"Plaćate samo ako vam zaista uštedim novac.",
-    d1_t:"Ništa unapred", d1_p:"Pregled je besplatan. Besplatna je i ponuda sa kojom vam se javim.",
-    d2_t:"Vi odlučujete", d2_p:"Novu ponudu vidite pored onoga što plaćate danas. Ako vam se ne dopada, tu stajemo.",
-    d3_t:"Plaćeno iz uštede", d3_p:"Ako prihvatite ponudu, moj honorar je deo onoga što uštedite u prvoj godini. Posle toga cela ušteda ostaje vama.",
-    how_label:"Kako funkcioniše", how_h:"Od jedne fakture do boljeg dogovora.",
-    st1_t:"Šaljete jednu fakturu", st1_p:"Izaberite jednu ili dve stvari koje često kupujete i pokažite mi koliko ih danas plaćate.",
-    st2_t:"Nalazim bolje opcije", st2_p:"Upoređujem dobavljače i pregovaram o ceni i uslovima. Najbolji ishod može da bude i bolji dogovor sa dobavljačem kojeg već imate.",
-    st3_t:"Vi upoređujete", st3_p:"Novu ponudu i sadašnje uslove dobijate jedno pored drugog. Bez obaveza.",
-    st4_t:"Plaćate iz uštede", st4_p:"Samo ako prihvatite novu ponudu. Nema uštede, nema naknade.",
-    faq_label:"Pitanja", faq_h:"Razumna pitanja.",
-    q1:"Koliko košta?", a1:"Ništa unapred. Ako prihvatite ponudu koju sam našao, moj honorar je deo onoga što uštedite u prvoj godini. Taj deo dogovaramo pre nego što počnem.",
-    q2:"Šta ako ne nađete ništa bolje?", a2:"Onda ne plaćate ništa, a dobili ste besplatnu proveru sadašnjeg dogovora.",
-    q3:"Da li moramo da menjamo dobavljača?", a3:"Ne. Odlučujete kada vidite poređenje. A može se desiti da baš sadašnji dobavljač ponudi bolje uslove.",
-    q4:"Šta sve možete da pogledate?", a4:"Sve što firma redovno kupuje. Moje iskustvo je u paletama i ambalaži, a metod je isti i za drugu robu: uporediti, pitati, pregovarati.",
-    q5:"Da li naše cene ostaju poverljive?", a5:"Da. Ono što mi pošaljete koristim samo da vam nađem bolju ponudu.",
-    q6:"Zašto radite iz Srbije?", a6:"Odrastao sam u Norveškoj i vratio se u Srbiju 2021. Radim na norveškom, telefonom, mejlom i video-pozivom, a Srbija je u istoj vremenskoj zoni kao Norveška.",
+    title:"Ognjen Radaković · O meni",
+    nav_about:"O meni", nav_contact:"Kontakt",
     about_label:"O meni", about_h:"Odrastao u Norveškoj. Svakog dana prodajem norveškim firmama.",
     about_p1:"Sa deset godina preselio sam se iz Srbije u Norvešku i tamo odrastao. Školovao sam se za kuvara, vodio bar u Skienu, radio kao agent za izdavanje nekretnina u Londonu i stigao od korisničke podrške do vođenja operacija u jednom onlajn biznisu. Više puta sam postao menadžer samo nekoliko meseci nakon što sam počeo.",
     about_p2:"Od 2025. prodajem palete i ambalažu norveškim firmama, na norveškom. Svakog dana radim na strani dobavljača, pa znam kako se određuju cene i kako izgleda dobar dogovor.",
     r1_t:"Poznajem Norvešku iznutra", r1_p:"Tečno govorim norveški, školovao sam se u Norveškoj i tamo počeo da radim.",
     r2_t:"Bavim se B2B prodajom za Norvešku", r2_p:"Skoro dve godine prodaje norveškim firmama, od prvog poziva do ponovnih porudžbina.",
-    r3_t:"Zarađujem samo kad vi uštedite", r3_p:"Bez satnice i bez fiksne naknade. Ako vam ne uštedim novac, radio sam besplatno.",
-    path_title:"Moj put",
+    based:"Živim u Srbiji", copy:"Kopiraj",
+    path_title:"Moj put", path_h:"Od kuhinje u Norveškoj do B2B prodaje.",
     p1:"Sa deset godina preselio sam se iz Srbije u Norvešku.", p2:"Školovao sam se i radio kao kuvar u Norveškoj.",
     p3:"European Bartending School u Grčkoj, a istovremeno sam vodio noćni klub.",
     p4:"Barmen, zatim menadžer bara u Barkadenu u Tønsbergu i Skienu.",
     p5:"Agent za izdavanje nekretnina u Londonu, zatim od korisničke podrške do operacija i menadžmenta u onlajn biznisu.",
-    p6:"Vratio sam se u Srbiju i radim na daljinu.", p7_y:"2025–danas", p7:"B2B prodaja norveškim firmama, palete i ambalaža.",
-    sales_label:"Prodaja u Norveškoj", sales_h:"Treba vam neko ko prodaje na norveškom?",
-    sales_p:"Ako vaša firma želi kupce u Norveškoj, mogu da budem taj koji ih zove, na njihovom jeziku. Gradim odnos od prvog poziva do ponovnih porudžbina. Otvoren sam za saradnju po ugovoru ili za posao u vašem timu, na daljinu ili na licu mesta.",
-    sk1:"B2B prodaja i odnosi sa klijentima", sk2:"Norveško tržište i poslovna kultura", sk3:"Operacije i vođenje tima",
-    sk4:"Regrutacija ljudi i partnera", sk5:"Korisnička podrška", sk6:"Pregovaranje",
-    sales_cta:"Javite se",
-    contact_label:"Kontakt", contact_h:"Počnite od jedne fakture.",
-    contact_p:"Pozovite me ili mi pošaljite poruku i recite mi jednu stvar koju vaša firma redovno kupuje i otprilike koliko je plaćate. Iskreno ću vam reći da li mislim da mogu da vam nađem bolji dogovor.",
+    p6:"Vratio sam se u Srbiju i radim na daljinu: B2B prodaja, vođenje korisničke podrške i svakodnevne operacije u onlajn biznisu.", p7_y:"2025–danas", p7:"B2B prodaja norveškim firmama, palete i ambalaža.",
+    contact_label:"Kontakt", contact_h:"Javite se.",
+    contact_p:"Pošaljite mi mejl, pišite mi na LinkedInu ili me pozovite. Odgovaram na norveškom, engleskom ili srpskom.",
     l_phone_no:"Telefon (Norveška)", l_phone_rs:"Telefon (Srbija)", l_email:"Imejl", l_lang:"Jezici", langs:"Norveški, engleski, srpski",
     cta_call:"Pozovite +47 458 94 807", cta_email:"Pošaljite mejl", cta_linkedin:"Pišite mi na LinkedInu"
   }
@@ -502,53 +288,49 @@ const T = {
 const EN = { title: document.title };
 document.querySelectorAll('[data-i18n]').forEach(el => { EN[el.dataset.i18n] = el.textContent; });
 T.en = EN;
+let current = 'en';
 
 function setLang(lang){
   const dict = T[lang] || EN;
+  current = T[lang] ? lang : 'en';
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const k = el.dataset.i18n;
     el.textContent = dict[k] || EN[k];
   });
   document.title = dict.title || EN.title;
-  document.documentElement.lang = lang === 'no' ? 'nb' : lang;
-  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-  try { localStorage.setItem('lang', lang); } catch(e) {}
+  document.documentElement.lang = current === 'no' ? 'nb' : current;
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === current)));
+  try { localStorage.setItem('lang', current); } catch(e) {}
 }
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
 /* Language: ?lang= in the address, then the visitor's saved choice, then the browser's language, then English. */
 let start = 'en';
 try {
-  const known = x => { x = (x || '').toLowerCase(); if (x === 'nb' || x === 'nn') x = 'no'; return ['en','no','sr'].includes(x) ? x : ''; };
-  const asked = known(new URLSearchParams(location.search).get('lang'));
   let saved = '';
-  try { saved = known(localStorage.getItem('lang')); } catch(e) {}
+  try { saved = localStorage.getItem('lang') || ''; } catch(e) {}
   const nav = (navigator.language || '').toLowerCase();
-  if (asked) start = asked;
-  else if (saved) start = saved;
+  let asked = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+  if (asked === 'nb' || asked === 'nn') asked = 'no';
+  if (['en','no','sr'].includes(asked)) start = asked;
+  else if (['en','no','sr'].includes(saved)) start = saved;
   else if (/^(nb|no|nn)/.test(nav)) start = 'no';
   else if (/^sr/.test(nav)) start = 'sr';
 } catch(e) {}
 if (start !== 'en') setLang(start);
 
-/* Email and LinkedIn appear only once they are filled in above. */
-if (EMAIL) {
-  document.querySelectorAll('[data-email-row],[data-email-cta]').forEach(el => { el.hidden = false; });
-  const link = document.querySelector('[data-email-link]');
-  link.href = 'mailto:' + EMAIL; link.textContent = EMAIL;
-  document.querySelector('[data-email-cta]').href = 'mailto:' + EMAIL;
-}
-if (LINKEDIN) {
-  document.querySelectorAll('[data-linkedin-row],[data-linkedin-cta]').forEach(el => { el.hidden = false; });
-  document.querySelectorAll('[data-linkedin-link],[data-linkedin-cta]').forEach(el => { el.href = LINKEDIN; });
-}
+const copyBtn = document.getElementById('copy-email');
+copyBtn.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(EMAIL);
+    copyBtn.textContent = COPIED[current];
+    setTimeout(() => { copyBtn.textContent = T[current].copy || EN.copy; }, 1600);
+  } catch(e) { /* clipboard refused: the address is on the page to select by hand */ }
+});
 
 /* If the photo file is missing, the page closes the gap instead of showing a broken image. */
 document.querySelectorAll('img[data-photo]').forEach(img => {
-  const gone = () => {
-    const fig = img.closest('[data-photo-wrap]');
-    if (fig) { fig.parentElement.classList.add('nophoto'); fig.remove(); } else { img.remove(); }
-  };
+  const gone = () => { const fig = img.closest('[data-photo-wrap]'); (fig || img).remove(); };
   if (img.complete && img.naturalWidth === 0) gone(); else img.addEventListener('error', gone);
 });
 </script>

@@ -3,19 +3,15 @@
 Stanje na dan 19. 11. 2026. Novi vlasnik: Ognjen. Od sada ga on objavljuje i održava.
 
 ## Šta sajt radi
-Jedna stranica na tri jezika (engleski, norveški, srpski). Norveškim firmama nudi pregled onoga što redovno kupuju, uz honorar koji se plaća samo iz uštede. Manji deo stranice nudi Ognjena kao prodavca na norveškom za druge firme.
+Stanje na dan 1. 12. 2026: sajt je sveden na deo „O meni“. Jedna stranica na tri jezika (engleski, norveški, srpski) koja predstavlja Ognjena i daje kontakt. Stara verzija sa ponudom za nabavku (dogovor, koraci, pitanja, primer poređenja cena) je u git istoriji, commit `df6f820`.
 
 Postoji samo jedna stranica, `index.html`, sa ovim delovima:
 
 | Deo | Adresa | Šta je tu |
 |---|---|---|
-| Početak | `#top` | Naslov, glavno dugme i primer poređenja cena (izmišljene cifre, tako i piše) |
-| Dogovor | `#deal` | Tri stvari koje kupac dobija: ništa unapred, sam odlučuje, plaća iz uštede |
-| Kako funkcioniše | `#how` | Četiri koraka |
-| Pitanja | `#questions` | Šest pitanja i odgovora |
-| O meni | `#about` | Fotografija, priča, tri razloga za poverenje, put kroz godine |
-| Prodaja u Norveškoj | `#sales` | Ponuda firmama koje žele prodavca na norveškom |
-| Kontakt | `#contact` | Telefoni, LinkedIn, jezici |
+| O meni | `#about` | Priča, dva razloga za poverenje, fotografija i kartica sa kontaktom |
+| Moj put | `#path` | Put kroz godine |
+| Kontakt | `#contact` | Email, LinkedIn, telefoni, jezici |
 
 ## Tehnologija i verzije
 - Čist HTML, CSS i JavaScript u jednom fajlu. **Nema frameworka, nema Node-a, nema `package.json`, nema biblioteka.**
@@ -89,9 +85,8 @@ Gde se šta menja, sve u `index.html`:
 - **Naslov kartice i opis za Google.** `<title>` i `<meta name="description">` na vrhu (engleski), i `title:` u listi `T` (norveški, srpski).
 - **Boje.** Promenljive u `:root` na vrhu `<style>`: `--paper` (pozadina), `--ink` (tekst), `--pen` (plavi akcenat), `--mark` (žuti marker), `--rule` (linije).
 - **Fontovi.** `<link>` ka Google Fonts u `<head>`, i `--serif`, `--sans`, `--mono` u `:root`.
-- **Kontakt.** Telefoni su u delu `#contact`, na tri mesta: lista, dugme za poziv (`href="tel:..."`) i tekst dugmeta `cta_call` u sva tri jezika. `EMAIL` i `LINKEDIN` su na vrhu skripte. `EMAIL` je prazan po tvojoj želji; kad ga upišeš, red i dugme za email se sami pojave.
+- **Kontakt.** Email (ognrad@gmail.com), LinkedIn i telefoni upisani su direktno u HTML na dva mesta: kartica pored priče (`<aside class="sheet">`) i deo `#contact`. Email je i u `EMAIL` na vrhu skripte (dugme za kopiranje), a broj telefona i u tekstu dugmeta `cta_call` u sva tri jezika.
 - **Fotografija.** Zameni `ognjen.jpg` drugim portretom (viši nego širi, 4:5). Ako fajla nema, stranica zatvori prazninu.
-- **Primer poređenja cena.** `<aside class="sheet">`. Ako promeniš cifru, promeni i ostale da zbir ostane tačan, i iste brojeve na vrhu dela 2 u `check.py`.
 - **Jezik pri otvaranju.** Na dnu skripte: prvo `?lang=`, zatim prethodni izbor posetioca, zatim jezik browsera (norveški ili srpski), inače engleski.
 
 Sopstveni spisak reči koje ne smeju na sajt: napravi `check-private.txt` pored `check.py`, po jedan red u obliku `obrazac => razlog`. Ne stavljaj ga u javni repo ako su same reči poverljive.
